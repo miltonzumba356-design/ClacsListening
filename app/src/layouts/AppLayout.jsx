@@ -27,7 +27,7 @@ export default function AppLayout() {
   return (
     <div className="flex h-screen overflow-hidden" style={{ background: '#F5F5F5' }}>
 
-      {/* ── SIDEBAR CNE ─────────────────────────────────── */}
+      {/* Sidebar MPLA */}
       <AnimatePresence initial={false}>
         {open && (
           <motion.aside
@@ -39,10 +39,8 @@ export default function AppLayout() {
             className="flex-shrink-0 flex flex-col overflow-hidden"
             style={{ background: 'var(--sidebar)' }}
           >
-            {/* Logo CNE */}
             <div className="px-4 pt-4 pb-3 flex-shrink-0 border-b border-white/10">
               <div className="flex items-center justify-between gap-2">
-                {/* Logo real com fundo transparente — filtro branco para sidebar escura */}
                 <CNELogo variant="white" height={32} />
                 <button onClick={() => setOpen(false)} className="text-white/30 hover:text-white transition-colors flex-shrink-0">
                   <X size={13} />
@@ -53,8 +51,8 @@ export default function AppLayout() {
             {/* Projecto activo highlight */}
             <div className="mx-3 my-3 p-3 rounded-xl" style={{ background: 'rgba(184,150,12,0.12)', border: '1px solid rgba(184,150,12,0.25)' }}>
               <div className="flex justify-between items-center text-xs mb-1.5">
-                <span className="text-white/60">Eleições Gerais</span>
-                <span style={{ color: 'var(--gold)' }} className="font-bold">2027</span>
+                <span className="text-white/60">Agenda Politica</span>
+                <span style={{ color: 'var(--gold)' }} className="font-bold">2026</span>
               </div>
               <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.1)' }}>
                 <motion.div
@@ -65,7 +63,7 @@ export default function AppLayout() {
                   style={{ background: 'var(--gold)' }}
                 />
               </div>
-              <div className="text-[10px] text-white/50 mt-1">Preparação: 35% concluída</div>
+              <div className="text-[10px] text-white/50 mt-1">Mobilizacao: 65% activa</div>
             </div>
 
             {/* Projectos */}
@@ -156,11 +154,10 @@ export default function AppLayout() {
 
             {/* Footer sidebar */}
             <div className="p-3 border-t border-white/10 flex-shrink-0">
-              {/* Info CNE */}
               <div className="px-3 py-2 rounded-xl mb-2" style={{ background: 'rgba(255,255,255,0.05)' }}>
-                <div className="text-[10px] text-white/40 mb-0.5">Eleições Gerais</div>
-                <div className="text-sm font-bold" style={{ color: 'var(--gold)' }}>2027 →</div>
-                <div className="text-[10px] text-white/40">Material eleitoral em produção</div>
+                <div className="text-[10px] text-white/40 mb-0.5">MPLA Oficial</div>
+                <div className="text-sm font-bold" style={{ color: 'var(--gold)' }}>1956</div>
+                <div className="text-[10px] text-white/40">Angola em primeiro lugar</div>
               </div>
               <button onClick={logout}
                 className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-white/40 hover:bg-white/10 hover:text-white transition-colors">
@@ -177,37 +174,36 @@ export default function AppLayout() {
         {/* Topbar */}
         <header className="flex items-center gap-3 px-6 h-14 bg-white border-b border-[#E2E8F0] flex-shrink-0 z-10">
           {!open && (
-            <button onClick={() => setOpen(true)} className="text-[#64748B] hover:text-[#0D3D52] transition-colors">
+            <button onClick={() => setOpen(true)} className="text-[#64748B] hover:text-[#111111] transition-colors">
               <Menu size={18} />
             </button>
           )}
           <div className="flex items-center gap-1.5 text-sm text-[#94A3B8]">
             <LayoutDashboard size={14} />
             <span>/</span>
-            <span className="text-[#0D3D52] font-semibold">{active.name}</span>
+            <span className="text-[#111111] font-semibold">{active.name}</span>
           </div>
           <div className="flex-1" />
 
-          {/* Eleições 2027 badge */}
+          {/* Agenda badge */}
           <motion.div
             whileHover={{ scale: 1.03 }}
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border"
             style={{ borderColor: 'var(--gold)', color: 'var(--gold-dark)', background: 'var(--gold-light)' }}>
-            <CalendarDays size={12} /> Eleicoes 2027
+            <CalendarDays size={12} /> Agenda 2026
           </motion.div>
 
           <div className="relative">
-            <button className="p-2 text-[#64748B] hover:text-[#0D3D52] transition-colors rounded-lg hover:bg-[#E4F5FB]">
+            <button className="p-2 text-[#64748B] hover:text-[#111111] transition-colors rounded-lg hover:bg-[#FFE5E5]">
               <Bell size={17} />
             </button>
             <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#B8960C]" />
           </div>
 
-          {/* Avatar CNE — logo compacto */}
           <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center"
             style={{ background: 'var(--blue-light)' }}>
-            <img src="/cne-logo-transparent.png" alt="CNE"
-              style={{ height: 22, width: 'auto', objectFit: 'contain' }} />
+            <img src="/mpla-logo.png" alt="MPLA"
+              style={{ height: 22, width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
           </div>
         </header>
 

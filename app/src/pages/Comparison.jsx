@@ -1,13 +1,15 @@
+import { useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { competitorData, sentimentTimeline } from '../data/mock'
+import { competitorData, sentimentTimeline, mentionsByProvincia } from '../data/mock'
 import { Card, CardHeader, CardTitle, CardContent, Badge, Button, PageHeader } from '../components/ui'
 import { ComparisonChart, ShareOfVoice } from '../components/Charts'
 import { fadeUp } from '../lib/utils'
 import { Plus } from 'lucide-react'
+import ProvinciaSelector from '../components/ProvinciaSelector'
 
 // Paleta CNE: azul + dourado + variações — sem vermelho, sem preto
-const PARTY_COLORS = ['#31A7D8', '#B8960C', '#5CB8DE', '#7DC4DC']
+const PARTY_COLORS = ['#CC0000', '#B8960C', '#5CB8DE', '#7DC4DC']
 
 const compTimeline = sentimentTimeline.map(d => ({
   date: d.date,
@@ -19,17 +21,20 @@ const compTimeline = sentimentTimeline.map(d => ({
 
 export default function Comparison() {
   const { activeProject } = useOutletContext()
+  const [provincia, setProvincia] = useState('Todas')
 
   return (
     <div>
       <PageHeader
         title="Análise Partidária"
-        subtitle="Presença e sentimento dos partidos na opinião pública"
+        subtitle={`Presença e sentimento dos partidos${provincia !== 'Todas' ? ` · ${provincia}` : ''}`}
       >
         <Button variant="outline" size="sm">
           <Plus size={13} /> Adicionar partido
         </Button>
       </PageHeader>
+
+      <ProvinciaSelector value={provincia} onChange={setProvincia} />
 
       {/* Overview table */}
       <motion.div variants={fadeUp} initial="hidden" animate="visible" className="mb-6">
@@ -55,12 +60,12 @@ export default function Comparison() {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full" style={{ background: PARTY_COLORS[i] }} />
-                        <span className="font-bold" style={{ color: i === 0 ? 'var(--blue-dark)' : '#0D3D52' }}>
+                        <span className="font-bold" style={{ color: i === 0 ? 'var(--blue-dark)' : '#111111' }}>
                           {c.name}
                         </span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 text-right font-semibold text-[#0D3D52]">
+                    <td className="px-6 py-4 text-right font-semibold text-[#111111]">
                       {c.mentions.toLocaleString('pt')}
                     </td>
                     <td className="px-6 py-4 text-right">
@@ -95,7 +100,7 @@ export default function Comparison() {
                   <div className="flex justify-between text-sm mb-1.5">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full" style={{ background: PARTY_COLORS[i] }} />
-                      <span className="font-semibold text-[#0D3D52]">{c.name}</span>
+                      <span className="font-semibold text-[#111111]">{c.name}</span>
                     </div>
                     <span className="font-bold" style={{ color: PARTY_COLORS[i] }}>{c.score}/100</span>
                   </div>

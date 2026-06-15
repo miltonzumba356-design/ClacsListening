@@ -1,6 +1,6 @@
 /**
- * Design System — CNE Angola · ClacsListening
- * Paleta: Azul #31A7D8 · Dourado #B8960C · Sem vermelho · Sem preto
+ * Design System — MPLA · ClacsListening
+ * Paleta: Vermelho #CC0000 · Preto #111111 · Dourado #B8960C
  */
 import { motion } from 'framer-motion'
 import { TrendingUp, TrendingDown } from 'lucide-react'
@@ -12,7 +12,7 @@ export function Card({ children, className, hover = false, ...props }) {
     <div
       className={cn(
         'bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_1px_3px_rgba(0,0,0,0.06)]',
-        hover && 'hover:shadow-[0_4px_16px_rgba(0,87,168,0.12)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer',
+        hover && 'hover:shadow-[0_4px_16px_rgba(204,0,0,0.12)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer',
         className
       )}
       {...props}
@@ -27,7 +27,7 @@ export function CardHeader({ children, className }) {
 }
 
 export function CardTitle({ children, className }) {
-  return <h3 className={cn('text-sm font-bold text-[#0D3D52]', className)}>{children}</h3>
+  return <h3 className={cn('text-sm font-bold text-[#111111]', className)}>{children}</h3>
 }
 
 export function CardContent({ children, className }) {
@@ -37,11 +37,11 @@ export function CardContent({ children, className }) {
 // ─── Badge ────────────────────────────────────────────────────────────────────
 const badgeVariants = {
   default: 'bg-[#E2E8F0] text-[#64748B]',
-  blue:    'bg-[#E4F5FB] text-[#31A7D8]',
+  blue:    'bg-[#FFE5E5] text-[#CC0000]',
   gold:    'bg-[#FBF6E3] text-[#8A6E08]',
   green:   'bg-[#E8FAF0] text-[#1DB865]',   // mantido para sentimento positivo
   yellow:  'bg-[#FEF3C7] text-[#D97706]',
-  navy:    'bg-[#0E6B8F] text-white',
+  navy:    'bg-[#7A0000] text-white',
   // ⚠️ sem red — substituído por gold-dark para negativo
   negative: 'bg-[#FBF6E3] text-[#8A6E08]',
   red:      'bg-[#FBF6E3] text-[#8A6E08]',  // alias — usa dourado em vez de vermelho
@@ -61,11 +61,11 @@ export function Badge({ children, variant = 'default', className }) {
 
 // ─── Button ───────────────────────────────────────────────────────────────────
 const btnVariants = {
-  primary: 'bg-[#31A7D8] text-white hover:bg-[#0E6B8F] shadow-[0_4px_20px_rgba(0,87,168,0.28)]',
+  primary: 'bg-[#CC0000] text-white hover:bg-[#7A0000] shadow-[0_4px_20px_rgba(204,0,0,0.28)]',
   gold:    'bg-[#B8960C] text-white hover:bg-[#8A6E08] shadow-[0_4px_20px_rgba(184,150,12,0.25)]',
-  outline: 'border border-[#E2E8F0] text-[#0D3D52] hover:bg-[#F5F5F5] hover:border-[#31A7D8]',
-  ghost:   'text-[#64748B] hover:bg-[#E4F5FB] hover:text-[#31A7D8]',
-  light:   'bg-[#E4F5FB] text-[#31A7D8] hover:bg-[#d0e4f5]',
+  outline: 'border border-[#E2E8F0] text-[#111111] hover:bg-[#F5F5F5] hover:border-[#CC0000]',
+  ghost:   'text-[#64748B] hover:bg-[#FFE5E5] hover:text-[#CC0000]',
+  light:   'bg-[#FFE5E5] text-[#CC0000] hover:bg-[#d0e4f5]',
 }
 
 export function Button({ children, variant = 'primary', size = 'md', className, disabled, ...props }) {
@@ -97,9 +97,9 @@ export function Input({ className, icon, ...props }) {
       )}
       <input
         className={cn(
-          'w-full px-4 py-3 rounded-xl border border-[#E2E8F0] text-sm text-[#0D3D52]',
+          'w-full px-4 py-3 rounded-xl border border-[#E2E8F0] text-sm text-[#111111]',
           'placeholder:text-[#94A3B8] outline-none bg-white',
-          'focus:border-[#31A7D8] focus:ring-2 focus:ring-[#31A7D8]/20 transition-all',
+          'focus:border-[#CC0000] focus:ring-2 focus:ring-[#CC0000]/20 transition-all',
           icon && 'pl-10',
           className
         )}
@@ -118,13 +118,13 @@ export function StatCard({ label, value, delta, deltaPositive = true, icon, acce
           <span className="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider">{label}</span>
           {icon && (
             <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: accent ? `${accent}18` : '#E4F5FB', color: accent || '#31A7D8' }}>
+              style={{ background: accent ? `${accent}18` : '#FFE5E5', color: accent || '#CC0000' }}>
               {icon}
             </div>
           )}
         </div>
         <div className="text-2xl font-bold mb-1"
-          style={{ color: accent || '#0D3D52' }}>
+          style={{ color: accent || '#111111' }}>
           {value}
         </div>
         {delta && (
@@ -152,7 +152,7 @@ export function PageHeader({ title, subtitle, children }) {
       className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8"
     >
       <div>
-        <h1 className="text-2xl font-bold text-[#0D3D52]">{title}</h1>
+        <h1 className="text-2xl font-bold text-[#111111]">{title}</h1>
         {subtitle && <p className="text-sm text-[#64748B] mt-0.5">{subtitle}</p>}
       </div>
       {children && <div className="flex items-center gap-3">{children}</div>}
@@ -169,7 +169,7 @@ export function EmptyState({ emoji = '🔍', title, description }) {
       className="flex flex-col items-center justify-center py-20 text-center"
     >
       <div className="text-5xl mb-4">{emoji}</div>
-      <h3 className="text-base font-semibold text-[#0D3D52] mb-1">{title}</h3>
+      <h3 className="text-base font-semibold text-[#111111] mb-1">{title}</h3>
       {description && <p className="text-sm text-[#64748B] max-w-xs">{description}</p>}
     </motion.div>
   )
@@ -182,7 +182,7 @@ export function Spinner({ size = 20 }) {
       animate={{ rotate: 360 }}
       transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
       style={{ width: size, height: size }}
-      className="border-2 border-[#E2E8F0] border-t-[#31A7D8] rounded-full"
+      className="border-2 border-[#E2E8F0] border-t-[#CC0000] rounded-full"
     />
   )
 }
@@ -193,7 +193,7 @@ export function Toggle({ checked, onChange }) {
     <button
       onClick={() => onChange(!checked)}
       className={cn('w-11 h-6 rounded-full relative transition-colors duration-200',
-        checked ? 'bg-[#31A7D8]' : 'bg-[#CBD5E1]')}>
+        checked ? 'bg-[#CC0000]' : 'bg-[#CBD5E1]')}>
       <motion.span
         animate={{ x: checked ? 20 : 2 }}
         transition={{ type: 'spring', stiffness: 500, damping: 40 }}
@@ -213,9 +213,9 @@ export function FilterPill({ label, active, onClick, color }) {
         'px-3 py-1.5 rounded-full text-xs font-semibold border transition-all',
         active
           ? 'text-white border-transparent'
-          : 'bg-white border-[#E2E8F0] text-[#64748B] hover:border-[#31A7D8] hover:text-[#31A7D8]'
+          : 'bg-white border-[#E2E8F0] text-[#64748B] hover:border-[#CC0000] hover:text-[#CC0000]'
       )}
-      style={active ? { background: color || '#31A7D8' } : {}}>
+      style={active ? { background: color || '#CC0000' } : {}}>
       {label}
     </motion.button>
   )

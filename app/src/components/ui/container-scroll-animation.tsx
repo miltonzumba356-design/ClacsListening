@@ -71,7 +71,7 @@ const TabletCard = ({
         boxShadow:
           "0 18px 32px rgba(13,61,82,0.20), 0 44px 70px rgba(13,61,82,0.18), 0 90px 90px rgba(13,61,82,0.10)",
       }}
-      className="mx-auto w-full max-w-5xl rounded-[34px] border-[10px] border-[#0A5570] bg-[#0A5570] p-2 shadow-2xl md:rounded-[42px] md:border-[14px] md:p-3"
+      className="mx-auto w-full max-w-5xl rounded-[34px] border-[10px] border-[#111111] bg-[#111111] p-2 shadow-2xl md:rounded-[42px] md:border-[14px] md:p-3"
     >
       <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-white/25 md:mb-3" />
       <div className="h-full w-full overflow-hidden rounded-[22px] bg-[#F5F5F5] md:rounded-[28px]">

@@ -35,17 +35,17 @@ export default function LoginForm({
       <div className="relative hidden w-full overflow-hidden md:block">
         <img
           className="h-full w-full object-cover"
-          src="/cne-images/cne-16.png"
-          alt="CNE Angola"
+          src="/imagens-mpla/mpla-16.jpeg"
+          alt="MPLA"
         />
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#0A5570]/85 via-[#0A5570]/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-[#111111]/85 via-[#111111]/35 to-transparent" />
         <div className="absolute bottom-10 left-10 max-w-sm text-white">
           <div className="mb-4 h-1 w-20 rounded-full bg-[#B8960C]" />
           <h2 className="text-3xl font-bold leading-tight">
-            Monitorizacao eleitoral institucional
+            Monitorizacao politica institucional
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-white/70">
-            Acesso reservado aos utilizadores autorizados da Comissao Nacional Eleitoral.
+            Acesso reservado aos utilizadores autorizados do MPLA.
           </p>
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function LoginForm({
           <div className="mb-4 flex items-center gap-2 rounded-full px-4 py-2" style={{ background: "var(--blue-light)" }}>
             <Shield size={14} style={{ color: "var(--blue)" }} />
             <span className="text-xs font-semibold" style={{ color: "var(--blue)" }}>
-              Acesso restrito CNE
+              Acesso restrito MPLA
             </span>
           </div>
 
@@ -90,26 +90,26 @@ export default function LoginForm({
             <div className="h-px w-full bg-[#E2E8F0]" />
           </div>
 
-          <div className="flex h-12 w-full items-center gap-2 overflow-hidden rounded-full border border-[#CBD5E1] bg-transparent pl-5 transition-colors focus-within:border-[#31A7D8] focus-within:ring-2 focus-within:ring-[#31A7D8]/20">
+          <div className="flex h-12 w-full items-center gap-2 overflow-hidden rounded-full border border-[#CBD5E1] bg-transparent pl-5 transition-colors focus-within:border-[#CC0000] focus-within:ring-2 focus-within:ring-[#CC0000]/20">
             <Mail size={16} className="text-[#64748B]" />
             <input
               type="email"
               value={email}
               onChange={(event) => onEmailChange(event.target.value)}
-              placeholder="utilizador@cne.ao"
-              className="h-full w-full bg-transparent text-sm text-[#0D3D52] outline-none placeholder:text-[#94A3B8]"
+              placeholder="utilizador@mpla.ao"
+              className="h-full w-full bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#94A3B8]"
               required
             />
           </div>
 
-          <div className="mt-5 flex h-12 w-full items-center gap-2 overflow-hidden rounded-full border border-[#CBD5E1] bg-transparent pl-5 pr-4 transition-colors focus-within:border-[#31A7D8] focus-within:ring-2 focus-within:ring-[#31A7D8]/20">
+          <div className="mt-5 flex h-12 w-full items-center gap-2 overflow-hidden rounded-full border border-[#CBD5E1] bg-transparent pl-5 pr-4 transition-colors focus-within:border-[#CC0000] focus-within:ring-2 focus-within:ring-[#CC0000]/20">
             <Shield size={16} className="text-[#64748B]" />
             <input
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(event) => onPasswordChange(event.target.value)}
               placeholder="Palavra-passe"
-              className="h-full w-full bg-transparent text-sm text-[#0D3D52] outline-none placeholder:text-[#94A3B8]"
+              className="h-full w-full bg-transparent text-sm text-[#111111] outline-none placeholder:text-[#94A3B8]"
               required
               minLength={4}
             />
@@ -125,10 +125,10 @@ export default function LoginForm({
 
           <div className="mt-6 flex w-full items-center justify-between text-[#64748B]">
             <label className="flex items-center gap-2 text-sm">
-              <input className="h-4 w-4 accent-[#31A7D8]" type="checkbox" />
+              <input className="h-4 w-4 accent-[#CC0000]" type="checkbox" />
               Lembrar-me
             </label>
-            <a className="text-sm underline" href="mailto:geral@cne.ao">
+            <a className="text-sm underline" href="mailto:contacto@mpla.ao">
               Ajuda
             </a>
           </div>
@@ -136,7 +136,7 @@ export default function LoginForm({
           <button
             type="submit"
             disabled={loading}
-            className="mt-8 h-11 w-full rounded-full bg-[#31A7D8] text-sm font-semibold text-white transition-colors hover:bg-[#0E6B8F] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-8 h-11 w-full rounded-full bg-[#CC0000] text-sm font-semibold text-white transition-colors hover:bg-[#7A0000] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "A entrar..." : "Entrar"}
           </button>

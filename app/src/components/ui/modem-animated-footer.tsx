@@ -27,8 +27,8 @@ interface FooterProps {
 }
 
 export const Footer = ({
-  brandName = "CNE",
-  brandDescription = "Sistema de Monitorizacao Eleitoral",
+  brandName = "MPLA",
+  brandDescription = "Sistema de Monitorizacao Politica",
   socialLinks = [],
   navLinks = [],
   creatorName,
@@ -38,14 +38,15 @@ export const Footer = ({
 }: FooterProps) => {
   return (
     <section className={cn("relative w-full overflow-hidden", className)}>
-      <footer className="relative border-t border-white/10 bg-[#0A5570]">
+      <footer className="relative border-t border-white/10 bg-[#111111]">
         <div className="relative mx-auto flex min-h-[28rem] max-w-7xl flex-col justify-between px-6 py-10 sm:min-h-[32rem] md:min-h-[36rem]">
           <div className="z-10 flex w-full flex-col items-center text-center">
             <div className="mb-4">
               <img
-                src="/cne-logo-transparent.png"
-                alt="CNE Angola"
-                className="h-12 w-auto object-contain brightness-0 invert"
+                src="/mpla-logo.png"
+                alt="MPLA"
+                className="h-12 w-auto object-contain"
+                style={{ mixBlendMode: 'screen', filter: 'brightness(1.8)' }}
               />
             </div>
             <h2 className="text-3xl font-bold text-white">{brandName}</h2>
@@ -116,13 +117,13 @@ export const Footer = ({
         <div className="absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 items-center justify-center rounded-3xl border-2 border-white/15 bg-white/10 p-3 backdrop-blur-sm duration-300 hover:border-white/35">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-lg sm:h-20 sm:w-20 md:h-24 md:w-24">
             {brandIcon || (
-              <Mail className="h-10 w-10 text-[#0A5570] sm:h-12 sm:w-12 md:h-14 md:w-14" />
+              <Mail className="h-10 w-10 text-[#111111] sm:h-12 sm:w-12 md:h-14 md:w-14" />
             )}
           </div>
         </div>
 
         <div className="absolute bottom-32 left-1/2 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent backdrop-blur-sm" />
-        <div className="absolute bottom-24 h-24 w-full bg-gradient-to-t from-[#0A5570] via-[#0A5570]/85 to-[#0A5570]/30 blur-[1em]" />
+        <div className="absolute bottom-24 h-24 w-full bg-gradient-to-t from-[#111111] via-[#111111]/85 to-[#111111]/30 blur-[1em]" />
       </footer>
     </section>
   )

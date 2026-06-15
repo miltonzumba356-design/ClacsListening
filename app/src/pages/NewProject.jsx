@@ -11,8 +11,8 @@ const STEPS = [
 ]
 
 const AREAS = [
-  'Orgao Eleitoral', 'Processo Eleitoral', 'Analise Partidaria',
-  'Comunicacao Institucional', 'Observacao Eleitoral', 'Legislacao',
+  'Partido Politico', 'Agenda Politica', 'Analise Partidaria',
+  'Comunicacao Institucional', 'Mobilizacao Territorial', 'Juventude e Mulher',
 ]
 
 const STEP_ICONS = [Search, BarChart2, Bell]
@@ -42,7 +42,7 @@ export default function NewProject() {
       <div className="flex items-center justify-between px-8 h-14 border-b border-[#E2E8F0]">
         <CNELogo variant="color" height={32} />
         <Link to="/app/dashboard"
-          className="flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#0D3D52] transition-colors">
+          className="flex items-center gap-1.5 text-sm text-[#64748B] hover:text-[#111111] transition-colors">
           <ArrowLeft size={14} /> Voltar ao painel
         </Link>
       </div>
@@ -78,7 +78,7 @@ export default function NewProject() {
           {step === 0 && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-3xl font-bold text-[#0D3D52] mb-2">
+                <h1 className="text-3xl font-bold text-[#111111] mb-2">
                   Definir area de monitorizacao
                 </h1>
                 <p className="text-[#64748B]">
@@ -90,7 +90,7 @@ export default function NewProject() {
                   Nome da area
                 </label>
                 <Input value={name} onChange={e => setName(e.target.value)}
-                  placeholder="ex: Eleicoes Gerais 2027" required />
+                  placeholder="ex: MPLA Oficial" required />
               </div>
               <div>
                 <label className="text-xs font-semibold text-[#64748B] block mb-2 uppercase tracking-wider">
@@ -115,7 +115,7 @@ export default function NewProject() {
                   Keywords / frases-chave
                 </label>
                 <Input value={keywords} onChange={e => setKeywords(e.target.value)}
-                  placeholder="ex: CNE, eleicoes 2027, Comissao Nacional Eleitoral" required />
+                  placeholder="ex: MPLA, Joao Lourenco, JMPLA, OMA" required />
                 <p className="text-xs text-[#94A3B8] mt-1.5">
                   Separa com virgulas. Inclui variantes e siglas.
                 </p>
@@ -127,7 +127,7 @@ export default function NewProject() {
           {step === 1 && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-3xl font-bold text-[#0D3D52] mb-2">
+                <h1 className="text-3xl font-bold text-[#111111] mb-2">
                   Adicionar entidades a comparar
                 </h1>
                 <p className="text-[#64748B]">
@@ -140,10 +140,10 @@ export default function NewProject() {
                 </label>
                 <textarea value={competitors} onChange={e => setCompetitors(e.target.value)}
                   rows={4}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] text-sm outline-none focus:border-[#31A7D8] focus:ring-2 focus:ring-[#31A7D8]/20 transition-all resize-none bg-white"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] text-sm outline-none focus:border-[#CC0000] focus:ring-2 focus:ring-[#CC0000]/20 transition-all resize-none bg-white"
                   placeholder="ex: MPLA, UNITA, FNLA (um por linha)" />
               </div>
-              <div className="p-4 rounded-xl border border-[#BDE3F2] text-sm"
+              <div className="p-4 rounded-xl border border-[#FFB3B3] text-sm"
                 style={{ background: 'var(--blue-light)', color: 'var(--blue-dark)' }}>
                 A comparacao entre entidades aparece no separador "Comparacao" do painel.
               </div>
@@ -154,7 +154,7 @@ export default function NewProject() {
           {step === 2 && (
             <div className="space-y-6">
               <div>
-                <h1 className="text-3xl font-bold text-[#0D3D52] mb-2">
+                <h1 className="text-3xl font-bold text-[#111111] mb-2">
                   Configurar notificacoes
                 </h1>
                 <p className="text-[#64748B]">
@@ -171,7 +171,7 @@ export default function NewProject() {
                     +244
                   </div>
                   <input value={whatsapp} onChange={e => setWhatsapp(e.target.value)}
-                    className="flex-1 px-4 py-3 rounded-r-xl border text-sm outline-none focus:border-[#31A7D8] transition bg-white"
+                    className="flex-1 px-4 py-3 rounded-r-xl border text-sm outline-none focus:border-[#CC0000] transition bg-white"
                     style={{ borderColor: 'var(--border)' }}
                     placeholder="923 456 789" />
                 </div>
@@ -190,7 +190,7 @@ export default function NewProject() {
                   <div key={a.label}
                     className="flex items-center justify-between p-4 rounded-xl border border-[#E2E8F0] bg-white">
                     <div>
-                      <div className="text-sm font-medium text-[#0D3D52]">{a.label}</div>
+                      <div className="text-sm font-medium text-[#111111]">{a.label}</div>
                       <div className="text-xs text-[#64748B]">{a.desc}</div>
                     </div>
                     {a.always ? (
@@ -239,14 +239,14 @@ export default function NewProject() {
               style={{ background: 'var(--blue-light)' }}>
               <StepIllustIcon size={52} style={{ color: 'var(--blue)' }} />
             </div>
-            <h3 className="text-xl font-bold text-[#0D3D52] mb-3">
+            <h3 className="text-xl font-bold text-[#111111] mb-3">
               {step === 0 ? 'Monitorizacao inteligente'
                 : step === 1 ? 'Analise comparativa'
                 : 'Alertas institucionais'}
             </h3>
             <p className="text-[#64748B] text-sm leading-relaxed">
               {step === 0
-                ? 'O motor da CNE recolhe mencoes a cada 15 minutos de todas as fontes angolanas — imprensa, redes sociais e Google.'
+                ? 'O motor do MPLA recolhe mencoes a cada 15 minutos de fontes angolanas, imprensa, redes sociais e Google.'
                 : step === 1
                 ? 'Compara a presenca digital dos partidos e entidades monitorizadas em tempo real.'
                 : 'Recebe alertas no WhatsApp Business antes que uma mencao negativa ganhe impacto.'}

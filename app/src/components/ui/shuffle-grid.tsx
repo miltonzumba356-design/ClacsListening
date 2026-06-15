@@ -4,22 +4,22 @@ import { motion } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 
 const squareData = [
-  { id: 1, src: "/cne-images/cne-01.png", alt: "Sessao plenaria CNE" },
-  { id: 2, src: "/cne-images/cne-02.png", alt: "Reuniao CNE com bandeira de Angola" },
-  { id: 3, src: "/cne-images/cne-03.png", alt: "Apresentacao do material eleitoral" },
-  { id: 4, src: "/cne-images/cne-04.png", alt: "Delegados eleitorais" },
-  { id: 5, src: "/cne-images/cne-05.png", alt: "Visita de campo com observadores" },
-  { id: 6, src: "/cne-images/cne-06.png", alt: "Encontro institucional CNE" },
-  { id: 7, src: "/cne-images/cne-07.png", alt: "Plenario CNE Angola" },
-  { id: 8, src: "/cne-images/cne-08.png", alt: "Cerimonia institucional" },
-  { id: 9, src: "/cne-images/cne-09.png", alt: "Presidente CNE em reuniao" },
-  { id: 10, src: "/cne-images/cne-10.png", alt: "Sala de reunioes CNE" },
-  { id: 11, src: "/cne-images/cne-11.png", alt: "Conferencia internacional eleitoral" },
-  { id: 12, src: "/cne-images/cne-12.png", alt: "Edificio sede da CNE" },
-  { id: 13, src: "/cne-images/cne-13.png", alt: "Edificio Margaret Anstee CNE" },
-  { id: 14, src: "/cne-images/cne-14.png", alt: "Eleitor em mesa de voto" },
-  { id: 15, src: "/cne-images/cne-15.png", alt: "Instalacoes CNE Angola" },
-  { id: 16, src: "/cne-images/cne-16.png", alt: "Actividade institucional da CNE" },
+  { id: 1,  src: "/imagens-mpla/mpla-01.jpeg", alt: "Reuniao politica institucional" },
+  { id: 2,  src: "/imagens-mpla/mpla-02.jpeg", alt: "Encontro com bandeira de Angola" },
+  { id: 3,  src: "/imagens-mpla/mpla-03.jpeg", alt: "Apresentacao de plano de trabalho" },
+  { id: 4,  src: "/imagens-mpla/mpla-04.jpeg", alt: "Delegados em actividade publica" },
+  { id: 5,  src: "/imagens-mpla/mpla-05.jpeg", alt: "Visita de campo" },
+  { id: 6,  src: "/imagens-mpla/mpla-06.jpeg", alt: "Encontro institucional" },
+  { id: 7,  src: "/imagens-mpla/mpla-07.jpeg", alt: "Plenario politico" },
+  { id: 8,  src: "/imagens-mpla/mpla-08.jpeg", alt: "Cerimonia institucional" },
+  { id: 9,  src: "/imagens-mpla/mpla-09.jpeg", alt: "Dirigente em reuniao" },
+  { id: 10, src: "/imagens-mpla/mpla-10.jpeg", alt: "Sala de reunioes" },
+  { id: 11, src: "/imagens-mpla/mpla-11.jpeg", alt: "Conferencia politica" },
+  { id: 12, src: "/imagens-mpla/mpla-12.jpeg", alt: "Edificio institucional" },
+  { id: 13, src: "/imagens-mpla/mpla-13.jpeg", alt: "Instalacoes institucionais" },
+  { id: 14, src: "/imagens-mpla/mpla-14.jpeg", alt: "Cidadao em actividade publica" },
+  { id: 15, src: "/imagens-mpla/mpla-15.jpeg", alt: "Instalacoes em Angola" },
+  { id: 16, src: "/imagens-mpla/mpla-16.jpeg", alt: "Actividade institucional" },
 ]
 
 const shuffle = (array: typeof squareData) => {
@@ -41,7 +41,7 @@ const generateSquares = () => {
       key={sq.id}
       layout
       transition={{ duration: 1.5, type: "spring" }}
-      className="h-full w-full overflow-hidden rounded-md bg-[#E4F5FB]"
+      className="h-full w-full overflow-hidden rounded-md bg-[#FFE5E5]"
       style={{
         backgroundImage: `url(${sq.src})`,
         backgroundSize: "cover",

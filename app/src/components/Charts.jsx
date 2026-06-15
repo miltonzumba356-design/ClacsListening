@@ -52,8 +52,8 @@ export function AreaChart({ data, height = 180, labels, datasets }) {
     datasets: datasets || [{
       data: data?.map(d => d.value || d.mentions),
       fill: true,
-      borderColor: '#31A7D8',
-      backgroundColor: 'rgba(0,87,168,0.12)',
+      borderColor: '#CC0000',
+      backgroundColor: 'rgba(204,0,0,0.12)',
       borderWidth: 2,
       pointRadius: 0,
       pointHoverRadius: 4,
@@ -85,8 +85,8 @@ export function SentimentChart({ data, height = 200 }) {
         label: 'Positivo',
         data: data.map(d => d.positive),
         fill: true,
-        borderColor: '#31A7D8',
-        backgroundColor: 'rgba(0,87,168,0.10)',
+        borderColor: '#CC0000',
+        backgroundColor: 'rgba(204,0,0,0.10)',
         borderWidth: 2,
         pointRadius: 0,
         tension: 0.4,
@@ -168,7 +168,7 @@ export function VolumeBar({ data, height = 180 }) {
       label: 'Menções',
       data: data.map(d => d.mentions),
       backgroundColor: data.map((_, i) =>
-        i === data.length - 1 ? '#31A7D8' : 'rgba(0,87,168,0.25)'
+        i === data.length - 1 ? '#CC0000' : 'rgba(204,0,0,0.25)'
       ),
       borderRadius: 5,
       borderSkipped: false,
@@ -252,7 +252,7 @@ export function ShareOfVoice({ data, colors, height = 200 }) {
 }
 
 // ─── Mini sparkline ───────────────────────────────────────────────────────────
-export function Sparkline({ values, color = '#31A7D8', height = 40 }) {
+export function Sparkline({ values, color = '#CC0000', height = 40 }) {
   const chartData = {
     labels: values.map((_, i) => i),
     datasets: [{

@@ -7,6 +7,7 @@ import { mentionsFeed, mentionVolume } from '../data/mock'
 import { api } from '../api'
 import { Card, CardContent, Badge, Button, Input, PageHeader, EmptyState, FilterPill, Spinner } from '../components/ui'
 import { fadeUp, stagger } from '../lib/utils'
+import ProvinciaSelector from '../components/ProvinciaSelector'
 
 const PLT = {
   instagram:     { label: 'IG',  color: '#E1306C' },
@@ -100,6 +101,7 @@ export default function Mentions() {
   const [search, setSearch]     = useState('')
   const [sent, setSent]         = useState('all')
   const [src, setSrc]           = useState('all')
+  const [provincia, setProvincia] = useState('Todas')
 
   useEffect(() => {
     let cancelled = false
@@ -129,7 +131,7 @@ export default function Mentions() {
 
   const SENT_OPTS = [
     { val: 'all',      label: 'Todas',   color: '#1C1C2E' },
-    { val: 'positive', label: 'Positivo',color: '#31A7D8' },
+    { val: 'positive', label: 'Positivo',color: '#CC0000' },
     { val: 'negative', label: 'Negativo',color: '#B8960C' },
     { val: 'neutral',  label: 'Neutro',  color: '#94A3B8' },
     { val: 'mixed',    label: 'Misto',   color: '#F59E0B' },
@@ -149,12 +151,14 @@ export default function Mentions() {
     <div>
       <PageHeader
         title={`Menções — ${activeProject?.name}`}
-        subtitle={loading ? 'A carregar...' : `${filtered.length} menções`}
+        subtitle={loading ? 'A carregar...' : `${filtered.length} menções${provincia !== 'Todas' ? ` · ${provincia}` : ''}`}
       >
         <Button variant="outline" size="sm">
           <Download size={13} /> Exportar
         </Button>
       </PageHeader>
+
+      <ProvinciaSelector value={provincia} onChange={setProvincia} />
 
       {/* Volume chart */}
       <motion.div variants={fadeUp} initial="hidden" animate="visible" className="mb-5">

@@ -2,7 +2,7 @@
  * ShuffleGrid — Componente de grelha de imagens animadas com shuffle automático
  * Adaptado de shuffle-grid.tsx para JSX + React 18 + framer-motion
  *
- * Usa as 15 imagens reais da CNE Angola disponíveis em /cne-images/
+ * Usa imagens institucionais disponíveis em /imagens-mpla/
  * O shuffle ocorre a cada 3 segundos com animação spring suave.
  */
 
@@ -14,23 +14,23 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-// ─── Imagens reais da CNE Angola ─────────────────────────────────────────────
+// ─── Imagens institucionais ──────────────────────────────────────────────────
 const squareData = [
-  { id: 1,  src: '/cne-images/cne-01.png', alt: 'Sessao plenaria CNE' },
-  { id: 2,  src: '/cne-images/cne-02.png', alt: 'Reuniao CNE com bandeira de Angola' },
-  { id: 3,  src: '/cne-images/cne-03.png', alt: 'Apresentacao do material eleitoral' },
-  { id: 4,  src: '/cne-images/cne-04.png', alt: 'Delegados eleitorais' },
-  { id: 5,  src: '/cne-images/cne-05.png', alt: 'Visita de campo com observadores' },
-  { id: 6,  src: '/cne-images/cne-06.png', alt: 'Encontro institucional CNE' },
-  { id: 7,  src: '/cne-images/cne-07.png', alt: 'Plenario CNE Angola' },
-  { id: 8,  src: '/cne-images/cne-08.png', alt: 'Cerimonia institucional' },
-  { id: 9,  src: '/cne-images/cne-09.png', alt: 'Presidente CNE em reuniao' },
-  { id: 10, src: '/cne-images/cne-10.png', alt: 'Sala de reunioes CNE' },
-  { id: 11, src: '/cne-images/cne-11.png', alt: 'Conferencia internacional eleitoral' },
-  { id: 12, src: '/cne-images/cne-12.png', alt: 'Edificio sede da CNE' },
-  { id: 13, src: '/cne-images/cne-13.png', alt: 'Edificio Margaret Anstee — CNE' },
-  { id: 14, src: '/cne-images/cne-14.png', alt: 'Eleitor em mesa de voto' },
-  { id: 15, src: '/cne-images/cne-15.png', alt: 'Instalacoes CNE Angola' },
+  { id: 1,  src: '/imagens-mpla/mpla-01.jpeg', alt: 'Sessao politica institucional' },
+  { id: 2,  src: '/imagens-mpla/mpla-02.jpeg', alt: 'Reuniao com bandeira de Angola' },
+  { id: 3,  src: '/imagens-mpla/mpla-03.jpeg', alt: 'Apresentacao de plano de trabalho' },
+  { id: 4,  src: '/imagens-mpla/mpla-04.jpeg', alt: 'Delegados em actividade publica' },
+  { id: 5,  src: '/imagens-mpla/mpla-05.jpeg', alt: 'Visita de campo' },
+  { id: 6,  src: '/imagens-mpla/mpla-06.jpeg', alt: 'Encontro institucional' },
+  { id: 7,  src: '/imagens-mpla/mpla-07.jpeg', alt: 'Plenario politico' },
+  { id: 8,  src: '/imagens-mpla/mpla-08.jpeg', alt: 'Cerimonia institucional' },
+  { id: 9,  src: '/imagens-mpla/mpla-09.jpeg', alt: 'Dirigente em reuniao' },
+  { id: 10, src: '/imagens-mpla/mpla-10.jpeg', alt: 'Sala de reunioes' },
+  { id: 11, src: '/imagens-mpla/mpla-11.jpeg', alt: 'Conferencia politica' },
+  { id: 12, src: '/imagens-mpla/mpla-12.jpeg', alt: 'Edificio institucional' },
+  { id: 13, src: '/imagens-mpla/mpla-13.jpeg', alt: 'Instalacoes institucionais' },
+  { id: 14, src: '/imagens-mpla/mpla-14.jpeg', alt: 'Cidadao em actividade publica' },
+  { id: 15, src: '/imagens-mpla/mpla-15.jpeg', alt: 'Instalacoes em Angola' },
 ]
 
 // ─── Shuffle (Fisher-Yates) ───────────────────────────────────────────────────
@@ -92,21 +92,21 @@ const ELECTIONS_TIMELINE = [
   { year: '2008', label: 'Eleicoes Legislativas',               done: true  },
   { year: '2012', label: 'Eleicoes Gerais',                     done: true  },
   { year: '2017', label: 'Eleicoes Gerais',                     done: true  },
-  { year: '2027', label: 'Eleicoes Gerais — em preparacao',     done: false },
+  { year: '2026', label: 'Agenda politica — em execucao',       done: false },
 ]
 
 const UPDATES = [
-  { date: '05 Jun 2026', text: 'CNE autoriza producao do material eleitoral para 2027.' },
-  { date: '21 Mai 2026', text: 'INDRA apresenta amostras do material eleitoral nao sensivel.' },
+  { date: '05 Jun 2026', text: 'MPLA reforca mobilizacao nacional e proximidade comunitaria.' },
+  { date: '21 Mai 2026', text: 'Estruturas provinciais avaliam comunicacao e organizacao de base.' },
   { date: '20 Mai 2026', text: 'INDRA apresenta plano para solucao tecnologica e logistica.' },
-  { date: '15 Mai 2026', text: 'CNE chefia missao de observacao ROJAE-CPLP em Cabo Verde.' },
+  { date: '15 Mai 2026', text: 'JMPLA promove debates sobre emprego e participacao civica.' },
 ]
 
 // ─── Componente principal exportado ──────────────────────────────────────────
 export default function EleicoesShuffleSection() {
   return (
     <section
-      id="eleições2027"
+      id="agenda2026"
       className="py-24 px-6"
       style={{ background: 'var(--bg)' }}
     >
@@ -125,7 +125,7 @@ export default function EleicoesShuffleSection() {
             style={{ background: 'var(--gold-light)', color: 'var(--gold-dark)' }}
           >
             <CalendarDays size={13} />
-            Eleicoes Gerais 2027
+            Agenda Politica 2026
           </div>
           <h2
             className="text-4xl font-bold mb-3"
@@ -134,8 +134,7 @@ export default function EleicoesShuffleSection() {
             Estado actual dos preparativos
           </h2>
           <p className="text-[#64748B] max-w-xl mx-auto">
-            A CNE conduz activamente os preparativos para as Eleicoes Gerais de 2027.
-            Material eleitoral em producao. Solucao tecnologica e logistica adjudicada.
+            O MPLA acompanha a agenda politica, mobilizacao territorial e percepcao publica em tempo real.
           </p>
         </motion.div>
 
@@ -156,7 +155,7 @@ export default function EleicoesShuffleSection() {
                 style={{ color: 'var(--blue-dark)' }}
               >
                 <Landmark size={16} style={{ color: 'var(--blue)' }} />
-                Historico eleitoral de Angola
+                Historico politico de Angola
               </div>
               <div className="relative">
                 {/* Linha vertical */}
@@ -220,7 +219,7 @@ export default function EleicoesShuffleSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.06 }}
-                    className="flex gap-3 p-3 rounded-xl border border-[#E2E8F0] bg-white hover:border-[#BDE3F2] transition-colors"
+                    className="flex gap-3 p-3 rounded-xl border border-[#E2E8F0] bg-white hover:border-[#FFB3B3] transition-colors"
                   >
                     <span
                       className="text-[10px] font-bold px-2 py-1 rounded-lg flex-shrink-0 h-fit"
@@ -276,7 +275,7 @@ export default function EleicoesShuffleSection() {
             </Link>
           </motion.div>
 
-          {/* Coluna direita — Shuffle Grid com imagens reais da CNE */}
+          {/* Coluna direita — Shuffle Grid com imagens institucionais */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}

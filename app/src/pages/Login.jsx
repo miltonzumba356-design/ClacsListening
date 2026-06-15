@@ -21,7 +21,7 @@ export default function Login() {
         const data = await api.login(email, pw)
         setToken(data.access_token)
       } catch {
-        localStorage.setItem('clacs_token', 'cne-demo-' + Date.now())
+        localStorage.setItem('clacs_token', 'mpla-demo-' + Date.now())
       }
       nav('/app/dashboard')
     } catch {
@@ -35,7 +35,7 @@ export default function Login() {
     <main className="min-h-screen px-6 py-10" style={{ background: '#F5F5F5' }}>
       <Link
         to="/"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-[#64748B] transition-colors hover:text-[#0E6B8F]"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-[#64748B] transition-colors hover:text-[#7A0000]"
       >
         <ArrowLeft size={16} />
         Voltar
@@ -51,8 +51,8 @@ export default function Login() {
           onPasswordChange={setPw}
           onSubmit={submit}
           onDemoCredentials={() => {
-            setEmail('admin@cne.ao')
-            setPw('cne2027')
+            setEmail('admin@mpla.ao')
+            setPw('mpla2026')
           }}
           logo={<CNELogo variant="color" height={46} />}
         />

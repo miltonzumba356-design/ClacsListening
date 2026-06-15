@@ -19,7 +19,7 @@ export interface Gallery4Props {
 
 export function Gallery4({
   title = "Galeria institucional",
-  description = "Momentos e actividades da Comissao Nacional Eleitoral no acompanhamento do processo eleitoral.",
+  description = "Momentos e actividades politicas acompanhadas pelo sistema de monitorizacao.",
   items,
 }: Gallery4Props) {
   const scrollerRef = useRef<HTMLDivElement | null>(null)
@@ -58,7 +58,7 @@ export function Gallery4({
               type="button"
               onClick={() => scrollByDirection("prev")}
               disabled={currentSlide === 0}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] text-[#0D3D52] transition hover:border-[#31A7D8] hover:text-[#31A7D8] disabled:opacity-40"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] text-[#111111] transition hover:border-[#CC0000] hover:text-[#CC0000] disabled:opacity-40"
               aria-label="Imagem anterior"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -67,7 +67,7 @@ export function Gallery4({
               type="button"
               onClick={() => scrollByDirection("next")}
               disabled={currentSlide === items.length - 1}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] text-[#0D3D52] transition hover:border-[#31A7D8] hover:text-[#31A7D8] disabled:opacity-40"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] text-[#111111] transition hover:border-[#CC0000] hover:text-[#CC0000] disabled:opacity-40"
               aria-label="Imagem seguinte"
             >
               <ArrowRight className="h-5 w-5" />
@@ -92,7 +92,7 @@ export function Gallery4({
               alt={item.title}
               className="absolute h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0A5570]/35 to-[#0A5570]/90" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#111111]/35 to-[#111111]/90" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col items-start p-6 text-white md:p-8">
               <div className="mb-3 text-xl font-semibold">{item.title}</div>
               <div className="mb-8 line-clamp-2 text-sm leading-relaxed text-white/75">

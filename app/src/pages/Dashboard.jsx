@@ -9,8 +9,7 @@ import { cneInfo } from '../data/mock'
 function PresenceRing({ score }) {
   const r = 24, circ = 2 * Math.PI * r
   const dash = (score / 100) * circ
-  // Paleta CNE: azul para bom, dourado para médio/baixo — sem vermelho
-  const color = score >= 70 ? '#31A7D8' : '#B8960C'
+  const color = score >= 70 ? '#CC0000' : '#B8960C'
 
   return (
     <div className="relative w-14 h-14">
@@ -36,25 +35,25 @@ export default function Dashboard() {
 
   return (
     <div>
-      {/* CNE institutional header */}
+      {/* Header institucional MPLA */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         className="mb-6 p-5 rounded-2xl border flex items-center gap-4"
-        style={{ background: 'var(--blue-light)', borderColor: '#BDE3F2' }}
+        style={{ background: 'var(--blue-light)', borderColor: '#FFB3B3' }}
       >
         <div className="flex-shrink-0">
           <CNELogo variant="color" height={36} />
         </div>
         <div className="flex-1">
-          <div className="font-bold text-[#0D3D52]">{cneInfo.nome}</div>
+          <div className="font-bold text-[#111111]">{cneInfo.nome}</div>
           <div className="text-sm text-[#64748B]">
-            Presidente: {cneInfo.presidente} · {cneInfo.membros} membros · Eleições {cneInfo.proximasEleicoes}
+            Presidente: {cneInfo.presidente} · {cneInfo.membros} · Agenda 2026
           </div>
         </div>
         <div className="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold"
           style={{ background: 'var(--gold)', color: 'white' }}>
-          <CalendarDays size={14} /> 2027
+          <CalendarDays size={14} /> MPLA
         </div>
       </motion.div>
 
@@ -68,7 +67,7 @@ export default function Dashboard() {
       <motion.div variants={stagger} initial="hidden" animate="visible"
         className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         {[
-          { label: 'Menções totais',      value: '9.477',  delta: '+22%'  },
+          { label: 'Menções totais',      value: '10.261', delta: '+22%'  },
           { label: 'Sentimento positivo', value: '72%',    delta: '+6pp'  },
           { label: 'Sentimento neutro',   value: '20%',    delta: '-2pp'  },
           { label: 'Alcance estimado',    value: '8.9M',   delta: '+14%'  },
@@ -107,7 +106,7 @@ export default function Dashboard() {
                 >
                   <td className="px-6 py-5">
                     <Link to={`/app/mentions/${p.id}`}
-                      className="font-semibold text-[#0D3D52] hover:text-[#31A7D8] transition-colors flex items-center gap-2">
+                      className="font-semibold text-[#111111] hover:text-[#CC0000] transition-colors flex items-center gap-2">
                       {p.name}
                       <ArrowUpRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
@@ -120,14 +119,14 @@ export default function Dashboard() {
                   </td>
                   <td className="px-6 py-5"><PresenceRing score={p.presenceScore} /></td>
                   <td className="px-6 py-5">
-                    <span className="text-lg font-bold text-[#0D3D52]">{p.total.toLocaleString('pt')}</span>
+                    <span className="text-lg font-bold text-[#111111]">{p.total.toLocaleString('pt')}</span>
                   </td>
                   <td className="px-6 py-5">
                     <Badge variant="blue">Activo</Badge>
                   </td>
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button className="p-1.5 rounded-lg hover:bg-[#E4F5FB] text-[#64748B] hover:text-[#31A7D8] transition-colors">
+                      <button className="p-1.5 rounded-lg hover:bg-[#FFE5E5] text-[#64748B] hover:text-[#CC0000] transition-colors">
                         <Edit2 size={13} />
                       </button>
                       <button className="p-1.5 rounded-lg hover:bg-[#FBF6E3] text-[#64748B] hover:text-[#B8960C] transition-colors">
@@ -150,7 +149,7 @@ export default function Dashboard() {
               Partidos Políticos Monitorizados
             </div>
             <div className="flex flex-wrap gap-2">
-              {['MPLA','UNITA','FNLA','CASA-CE','P-NJANGO','PHA','PRS','APN'].map(p => (
+              {['MPLA','JMPLA','OMA','UNITA','FNLA','CASA-CE','P-NJANGO','PRS'].map(p => (
                 <span key={p}
                   className="px-3 py-1.5 rounded-xl text-xs font-bold border-2 cursor-pointer transition-all hover:scale-105"
                   style={{ borderColor: 'var(--blue-light)', color: 'var(--blue-dark)', background: 'var(--blue-light)' }}>
