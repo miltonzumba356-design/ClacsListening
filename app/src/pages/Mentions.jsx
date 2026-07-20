@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useOutletContext, useParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, ExternalLink, ThumbsUp, ThumbsDown, Minus, Filter, Download } from 'lucide-react'
+import { Search, ExternalLink, ThumbsUp, ThumbsDown, Minus, Download, RefreshCw } from 'lucide-react'
 import { AreaChart } from '../components/Charts'
 import { mentionsFeed, mentionVolume } from '../data/mock'
 import { api } from '../api'
@@ -9,23 +9,26 @@ import { Card, CardContent, Badge, Button, Input, PageHeader, EmptyState, Filter
 import { fadeUp, stagger } from '../lib/utils'
 
 const PLT = {
-  instagram:     { label: 'IG',  color: '#E1306C' },
-  facebook:      { label: 'FB',  color: '#1877F2' },
-  twitter:       { label: 'TW',  color: '#1DA1F2' },
-  tiktok:        { label: 'TK',  color: '#2D2D2D' },
-  google_reviews:{ label: 'GR',  color: '#34A853' },
-  rss:           { label: 'RSS', color: '#F59E0B' },
+  instagram:      { label: 'IG',     color: '#E1306C' },
+  facebook:       { label: 'FB',     color: '#1877F2' },
+  twitter:        { label: 'X',      color: '#1DA1F2' },
+  tiktok:         { label: 'TK',     color: '#2D2D2D' },
+  youtube:        { label: 'YT',     color: '#FF0000' },
+  reddit:         { label: 'RD',     color: '#FF4500' },
+  google_reviews: { label: 'GR',     color: '#34A853' },
+  rss:            { label: 'RSS',    color: '#F59E0B' },
+  web:            { label: 'WEB',    color: '#8B5CF6' },
 }
 
 const SENT = {
-  positive: { badge: 'green',  label: 'Positivo', icon: ThumbsUp   },
-  negative: { badge: 'red',    label: 'Negativo', icon: ThumbsDown },
-  neutral:  { badge: 'default',label: 'Neutro',   icon: Minus      },
-  mixed:    { badge: 'yellow', label: 'Misto',    icon: Minus      },
+  positive: { badge: 'green',   label: 'Positivo', icon: ThumbsUp   },
+  negative: { badge: 'red',     label: 'Negativo', icon: ThumbsDown },
+  neutral:  { badge: 'default', label: 'Neutro',   icon: Minus      },
+  mixed:    { badge: 'yellow',  label: 'Misto',    icon: Minus      },
 }
 
-function MentionCard({ m, index }) {
-  const plat = PLT[m.source] || { label: m.source?.slice(0,2).toUpperCase(), color: '#64748B' }
+function MentionCard({ m }) {
+  const plat = PLT[m.source] || { label: (m.source || '?').slice(0, 2).toUpperCase(), color: '#64748B' }
   const sent = SENT[m.sentiment] || SENT.neutral
   const SentIcon = sent.icon
   const date = new Date(m.publishedAt || m.published_at || m.collected_at || Date.now())
@@ -38,7 +41,6 @@ function MentionCard({ m, index }) {
       className="bg-white rounded-2xl border border-[#E8ECEF] p-5 hover:shadow-md hover:border-[#D1D5DB] transition-all group"
     >
       <div className="flex items-start gap-3.5">
-        {/* Avatar */}
         <div
           className="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 shadow-sm"
           style={{ background: plat.color }}
@@ -47,7 +49,6 @@ function MentionCard({ m, index }) {
         </div>
 
         <div className="flex-1 min-w-0">
-          {/* Meta row */}
           <div className="flex flex-wrap items-center gap-1.5 mb-2">
             <span className="font-semibold text-sm text-[#1C1C2E]">{m.author || 'Anónimo'}</span>
 
@@ -61,10 +62,8 @@ function MentionCard({ m, index }) {
             <span className="ml-auto text-xs text-gray-400 whitespace-nowrap">{date}</span>
           </div>
 
-          {/* Content */}
           <p className="text-sm text-gray-700 leading-relaxed mb-3">{m.content}</p>
 
-          {/* Topics */}
           {m.topics?.length > 0 && (
             <div className="flex flex-wrap gap-1 mb-3">
               {m.topics.map(t => (
@@ -73,7 +72,6 @@ function MentionCard({ m, index }) {
             </div>
           )}
 
-          {/* Footer */}
           <div className="flex items-center gap-4 text-xs text-gray-400">
             <span>👁 {(m.reach || m.reach_estimate || 0).toLocaleString('pt')}</span>
             <span>❤️ {m.engagement || 0}</span>
@@ -95,11 +93,27 @@ export default function Mentions() {
   const { projectId } = useParams()
   const pid = projectId || activeProject?.id
 
-  const [mentions, setMentions] = useState(mentionsFeed)
-  const [loading, setLoading]   = useState(false)
-  const [search, setSearch]     = useState('')
-  const [sent, setSent]         = useState('all')
-  const [src, setSrc]           = useState('all')
+  const [mentions, setMentions]     = useState(mentionsFeed)
+  const [loading, setLoading]       = useState(false)
+  const [collecting, setCollecting] = useState(false)
+  const [search, setSearch]         = useState('')
+  const [sent, setSent]             = useState('all')
+  const [src, setSrc]               = useState('all')
+
+  const loadMentions = () => {
+    if (!pid) return
+    setLoading(true)
+    api.mentions(pid, { sentiment: sent, source: src })
+      .then(rows => setMentions(
+        rows.map(m => ({
+          ...m,
+          publishedAt: m.published_at || m.collected_at,
+          reach: m.reach_estimate ?? 0,
+        }))
+      ))
+      .catch(() => setMentions(mentionsFeed))
+      .finally(() => setLoading(false))
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -114,12 +128,22 @@ export default function Mentions() {
           }))
         )
       })
-      .catch(() => {
-        if (!cancelled) setMentions(mentionsFeed)
-      })
+      .catch(() => { if (!cancelled) setMentions(mentionsFeed) })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
   }, [pid, sent, src])
+
+  const handleCollect = async () => {
+    if (!pid || collecting) return
+    setCollecting(true)
+    try {
+      await api.triggerCollect(pid)
+      // Recarrega após 3 seg para dar tempo ao background task
+      setTimeout(() => { loadMentions(); setCollecting(false) }, 3000)
+    } catch {
+      setCollecting(false)
+    }
+  }
 
   const filtered = mentions.filter(m => {
     if (!search) return true
@@ -128,11 +152,11 @@ export default function Mentions() {
   })
 
   const SENT_OPTS = [
-    { val: 'all',      label: 'Todas',   color: '#1C1C2E' },
-    { val: 'positive', label: 'Positivo',color: '#31A7D8' },
-    { val: 'negative', label: 'Negativo',color: '#B8960C' },
-    { val: 'neutral',  label: 'Neutro',  color: '#94A3B8' },
-    { val: 'mixed',    label: 'Misto',   color: '#F59E0B' },
+    { val: 'all',      label: 'Todas',    color: '#1C1C2E' },
+    { val: 'positive', label: 'Positivo', color: '#31A7D8' },
+    { val: 'negative', label: 'Negativo', color: '#B8960C' },
+    { val: 'neutral',  label: 'Neutro',   color: '#94A3B8' },
+    { val: 'mixed',    label: 'Misto',    color: '#F59E0B' },
   ]
 
   const SRC_OPTS = [
@@ -140,7 +164,9 @@ export default function Mentions() {
     { val: 'instagram',     label: 'Instagram' },
     { val: 'facebook',      label: 'Facebook'  },
     { val: 'tiktok',        label: 'TikTok'    },
-    { val: 'twitter',       label: 'Twitter'   },
+    { val: 'twitter',       label: 'Twitter/X' },
+    { val: 'youtube',       label: 'YouTube'   },
+    { val: 'reddit',        label: 'Reddit'    },
     { val: 'rss',           label: 'Imprensa'  },
     { val: 'google_reviews',label: 'Google'    },
   ]
@@ -148,11 +174,22 @@ export default function Mentions() {
   return (
     <div>
       <PageHeader
-        title={`Menções — ${activeProject?.name}`}
+        title={`Menções — ${activeProject?.name || ''}`}
         subtitle={loading ? 'A carregar...' : `${filtered.length} menções`}
       >
         <Button variant="outline" size="sm">
           <Download size={13} /> Exportar
+        </Button>
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={handleCollect}
+          disabled={collecting}
+        >
+          {collecting
+            ? <><Spinner size={12} /> A recolher...</>
+            : <><RefreshCw size={13} /> Recolher agora</>
+          }
         </Button>
       </PageHeader>
 
@@ -174,12 +211,16 @@ export default function Mentions() {
           onChange={e => setSearch(e.target.value)}
           placeholder="Pesquisar por conteúdo ou autor..."
         />
+
+        {/* Sentimento */}
         <div className="flex flex-wrap gap-2">
           {SENT_OPTS.map(o => (
             <FilterPill key={o.val} label={o.label} active={sent === o.val}
               onClick={() => setSent(o.val)} color={o.color} />
           ))}
         </div>
+
+        {/* Fonte / Plataforma */}
         <div className="flex flex-wrap gap-2">
           {SRC_OPTS.map(o => (
             <FilterPill key={o.val} label={o.label} active={src === o.val}
@@ -192,16 +233,15 @@ export default function Mentions() {
       {loading ? (
         <div className="flex justify-center py-20"><Spinner size={32} /></div>
       ) : filtered.length === 0 ? (
-        <EmptyState emoji="🔍" title="Sem menções" description="Tenta ajustar os filtros ou aguarda a próxima colecta." />
+        <EmptyState
+          emoji="🔍"
+          title="Sem menções"
+          description="Tenta ajustar os filtros ou clica em 'Recolher agora' para forçar uma colecta."
+        />
       ) : (
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="visible"
-          className="space-y-3"
-        >
+        <motion.div variants={stagger} initial="hidden" animate="visible" className="space-y-3">
           <AnimatePresence>
-            {filtered.map((m, i) => <MentionCard key={m.id || i} m={m} index={i} />)}
+            {filtered.map((m, i) => <MentionCard key={m.id || i} m={m} />)}
           </AnimatePresence>
         </motion.div>
       )}

@@ -52,11 +52,14 @@ async function request(path, options = {}) {
 }
 
 export const api = {
+  // ── Auth ──────────────────────────────────────────────────────────────────
   login: (email, password) => request('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   }),
   me: () => request('/auth/me'),
+
+  // ── Projects ──────────────────────────────────────────────────────────────
   projects: () => request('/projects/'),
   createProject: (payload) => request('/projects/', {
     method: 'POST',
@@ -66,6 +69,8 @@ export const api = {
     method: 'POST',
     body: JSON.stringify(payload),
   }),
+
+  // ── Mentions ──────────────────────────────────────────────────────────────
   mentions: (projectId, filters = {}) => {
     const params = new URLSearchParams({ project_id: projectId, limit: filters.limit || 100 })
     if (filters.source && filters.source !== 'all') params.set('source', filters.source)
@@ -73,9 +78,39 @@ export const api = {
     return request(`/mentions/?${params.toString()}`)
   },
   mentionStats: (projectId) => request(`/mentions/stats?project_id=${projectId}`),
+
+  // ── Alerts ────────────────────────────────────────────────────────────────
   alerts: (projectId) => request(`/alerts/?project_id=${projectId}`),
+
+  // ── Reports ───────────────────────────────────────────────────────────────
   reports: (projectId) => request(`/reports/?project_id=${projectId}`),
   generateReport: (payload) => request('/reports/generate', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  }),
+
+  // ── Collect (Apify) ───────────────────────────────────────────────────────
+
+  /** Estado do sistema de colecta e plataformas Apify activas */
+  collectStatus: () => request('/collect/status'),
+
+  /**
+   * Dispara colecta imediata para um projecto.
+   * A colecta corre em background — devolve imediatamente.
+   */
+  triggerCollect: (projectId) => request(`/collect/trigger/${projectId}`, {
+    method: 'POST',
+  }),
+
+  /** Últimos runs Apify (para monitorizar custos/estado) */
+  apifyRuns: (limit = 10) => request(`/collect/apify/runs?limit=${limit}`),
+
+  /** Consumo mensal Apify em USD */
+  apifyUsage: () => request('/collect/apify/usage'),
+
+  // ── Fake News ─────────────────────────────────────────────────────────────
+  fakeNewsChecks: (projectId) => request(`/fake-news/?project_id=${projectId}`),
+  checkFakeNews: (payload) => request('/fake-news/check', {
     method: 'POST',
     body: JSON.stringify(payload),
   }),
